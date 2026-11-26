@@ -18,7 +18,20 @@ Opening and copying the Linear link need neither.
 
 ## Install
 
-At the prompt of a terminal Claude Code session:
+The right-click menu is a Claude desktop app feature, so the rows only show there. You can install from the app or from a terminal; either way the plugin is installed for your user.
+
+### In the Claude desktop app
+
+1. Open **Settings**, then **Customize**, then the **Plugins** tab. (Typing the `/plugin install` line below into the desktop app opens this page too.)
+2. Click **+ Add** at the top right and choose **Add marketplace**.
+3. Enter `adrian-mcmichael/claude-pr-linear-links` and add it.
+4. Search for `pr-linear-links` and add the plugin.
+
+Sessions you start after that get the menu rows. A session that was already open may need restarting.
+
+### In a terminal
+
+At the prompt of a Claude Code session:
 
 ```
 /plugin install pr-linear-links --marketplace adrian-mcmichael/claude-pr-linear-links
@@ -26,15 +39,11 @@ At the prompt of a terminal Claude Code session:
 
 Answer `y` to add the marketplace, then pick a scope.
 
-From a shell:
+Or from a shell:
 
 ```bash
 claude plugin install pr-linear-links --marketplace adrian-mcmichael/claude-pr-linear-links
 ```
-
-In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `adrian-mcmichael/claude-pr-linear-links`, then Add plugin.
-
-The right-click menu is a desktop app feature, so the rows only show there.
 
 ## The script on its own
 
