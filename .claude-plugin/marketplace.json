@@ -1,0 +1,5 @@
+{
+  "name": "pr-linear-links",
+  "owner": { "name": "Adrian McMichael" },
+  "plugins": [{ "name": "pr-linear-links", "source": "./" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "pr-linear-links",
+  "version": "0.1.0",
+  "description": "Right-click a GitHub PR link in Claude's desktop app to open its Linear review page, copy that link, or copy a Slack-ready review post",
+  "author": { "name": "Adrian McMichael" },
+  "license": "MIT",
+  "network": { "hosts": ["api.github.com"] }
+}
