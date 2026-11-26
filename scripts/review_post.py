@@ -24,10 +24,24 @@ import re
 import subprocess
 import sys
 
-EMOJIS = [
-    "raccoon", "llama", "mouse", "mouse2", "ant", "rat", "duck", "rabbit2", "chipmunk",
-    "cat", "cat2", "pig", "pig2", "tiger2", "guinea-pig", "butterfly", "hedgehog", "otter",
+# Bigger PR, bigger animal. Each rung is (most lines changed, emojis to pick from),
+# where lines changed is additions plus deletions. The last rung has no limit.
+SIZE_LADDER = [
+    (20, ["ant"]),
+    (80, ["mouse", "mouse2", "rat", "chipmunk"]),
+    (200, ["rabbit2", "duck", "hedgehog"]),
+    (400, ["cat", "cat2", "raccoon", "monkey"]),
+    (800, ["dog", "dog2", "pig", "pig2"]),
+    (1500, ["horse", "cow", "llama"]),
+    (3000, ["elephant"]),
+    (None, ["whale2"]),
 ]
+
+
+def emoji_for(lines_changed):
+    for limit, emojis in SIZE_LADDER:
+        if limit is None or lines_changed <= limit:
+            return random.choice(emojis)
 
 TICKET = re.compile(r"\b([A-Z]{2,6}-\d+)\b")
 BRANCH_TICKET = re.compile(r"(?:^|/)([a-z]{2,6})-(\d+)(?:-|$)")
@@ -36,7 +50,7 @@ BRANCH_TICKET = re.compile(r"(?:^|/)([a-z]{2,6})-(\d+)(?:-|$)")
 def pr_info(repo, number):
     out = subprocess.run(
         ["gh", "pr", "view", str(number), "--repo", repo,
-         "--json", "number,title,url,body,headRefName"],
+         "--json", "number,title,url,body,headRefName,additions,deletions"],
         check=True, capture_output=True, text=True,
     ).stdout
     return json.loads(out)
@@ -96,7 +110,7 @@ def build(repo, numbers, emoji, cc):
         label = label_for(pr)
         gh_url = pr["url"]
         linear_url = f"https://linear.review/{owner_repo}/pull/{pr['number']}"
-        e = emoji or random.choice(EMOJIS)
+        e = emoji or emoji_for(pr.get("additions", 0) + pr.get("deletions", 0))
         cc_text = f" (cc: {cc})" if cc else ""
 
         html_lines.append(
@@ -130,7 +144,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("prs", nargs="+", help="PR numbers or GitHub PR URLs")
     p.add_argument("--repo", help="owner/name; not needed when a PR URL is passed")
-    p.add_argument("--emoji", help="emoji name without colons; random animal if omitted")
+    p.add_argument("--emoji", help="emoji name without colons; picked from the PR's size if omitted")
     p.add_argument("--cc", help='names to add as "(cc: ...)" text')
     p.add_argument("--print", action="store_true", help="print the plain text too")
     args = p.parse_args()
