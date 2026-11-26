@@ -6,7 +6,7 @@ A Claude Code mod for the Claude desktop app. Right-click any GitHub pull reques
 - **Copy Linear review link**: puts that link on your clipboard.
 - **Copy Slack review post**: puts a one-line review request on your clipboard, like `:raccoon: [ABC-123] Title of the PR [linear]`, with the title linked to the GitHub PR and `linear` linked to the Linear review page. It goes on the clipboard as rich text, so the links survive pasting into Slack.
 
-The ticket ID in the post comes from the PR title, then its description, then its branch name (`…/abc-123-…`). Each post gets a random animal emoji.
+The ticket ID in the post comes from the PR title, then a Linear issue link or a `Linear: ABC-123` line in its description, then its branch name (`…/abc-123-…`). Other ID-shaped text in the description is ignored. Each post gets a random animal emoji.
 
 ## Requirements
 

@@ -42,12 +42,26 @@ def pr_info(repo, number):
     return json.loads(out)
 
 
+# A Linear issue link, or a "Linear: ABC-123" line, in the PR description.
+LINEAR_ISSUE_URL = re.compile(r"linear\.app/[^/\s]+/issue/([A-Za-z]{2,6}-\d+)")
+LINEAR_LINE = re.compile(r"^\s*(?:[-*]\s*)?\**Linear\**\s*:\s*\[?([A-Z]{2,6}-\d+)", re.MULTILINE)
+
+
 def ticket_for(pr):
-    """The ticket ID: from the title, else the body, else the branch name."""
-    for text in (pr["title"], pr.get("body") or ""):
-        m = TICKET.search(text)
+    """The ticket ID, from the strongest signal first.
+
+    The title, then a Linear issue link or a "Linear: ABC-123" line in the
+    description, then the branch name. Any other ID-shaped text in the description
+    is ignored, because descriptions often quote example or related IDs.
+    """
+    m = TICKET.search(pr["title"])
+    if m:
+        return m.group(1)
+    body = pr.get("body") or ""
+    for pattern in (LINEAR_ISSUE_URL, LINEAR_LINE):
+        m = pattern.search(body)
         if m:
-            return m.group(1)
+            return m.group(1).upper()
     m = BRANCH_TICKET.search(pr.get("headRefName") or "")
     if m:
         return f"{m.group(1).upper()}-{m.group(2)}"
